@@ -163,7 +163,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
                         ),
                       ),
 
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 8)
 
                       Text(
                         meal.instructions.isEmpty
