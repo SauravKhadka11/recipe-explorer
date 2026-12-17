@@ -102,7 +102,9 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        meal.name,
+                        meal.name.length > 30
+                            ? '${meal.name.substring(0, 30)}...'
+                            : meal.name,
                         style: const TextStyle(
                           fontSize: 26,
                           fontWeight: FontWeight.bold,
@@ -117,7 +119,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
                       const SizedBox(height: 24),
 
                       const Text(
-                        'Ingredients',
+                        'Ingredients & Measures',
                         style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
@@ -127,7 +129,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
                       const SizedBox(height: 8),
 
                       ...List.generate(
-                        meal.ingredients.length,
+                        meal.ingredients.length.bitLength,
                         (index) {
                           return Padding(
                             padding: const EdgeInsets.symmetric(
